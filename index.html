@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التشعيب المتقدم مع المقاييس المحسنة - كلية علوم الرياضة</title>
+    
+    <!-- الخطوط العربية المحسنة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Noto+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- أيقونة الموقع -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE2IDJMMjggOEwyOCAyNEwxNiAzMEw0IDI0TDQgOEwxNiAyWiIgZmlsbD0iIzI1NjNlYiIvPgo8dGV4dCB4PSIxNiIgeT0iMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtiq8J2QsTwvdGV4dD4KPC9zdmc+">
+    
+    <style>
+        /* المتغيرات العامة */
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary-color: #16a34a;
+            --secondary-dark: #15803d;
+            --accent-color: #ea580c;
+            --accent-dark: #c2410c;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --error-color: #dc2626;
+            --info-color: #0ea5e9;
+            
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-xl: 16px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* إعادة تعيين الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* رأس الصفحة */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-xl);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            margin-bottom: 15px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* الأقسام الرئيسية */
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-xl);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            font-size: 1.5rem;
+        }
+
+        /* إخفاء العناصر */
+        .hidden {
+            display: none !important;
+        }
+
+        /* النماذج */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--gray-700);
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+            direction: rtl;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input:invalid {
+            border-color: var(--error-color);
+        }
+
+        /* أزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            min-height: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--gray-500), var(--gray-600));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--gray-600), var(--gray-700));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--secondary-color), var(--success-color));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--secondary-dark), var(--secondary-color));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* حالة التحميل */
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* الرسائل */
+        .alert {
+            padding: 16px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            color: #166534;
+            border-color: #22c55e;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #dc2626;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            color: #a16207;
+            border-color: #f59e0b;
+        }
+
+        .alert-info {
+            background: #f0f9ff;
+            color: #0369a1;
+            border-color: #0ea5e9;
+        }
+
+        /* شبكة الخيارات */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .option-card {
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius-lg);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .option-card.selected {
+            border-color: var(--secondary-color);
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            box-shadow: var(--shadow-md);
+        }
+
+        .option-card.closed {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-color: var(--gray-300);
+            background: var(--gray-50);
+        }
+
+        .closed-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--error-color);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .option-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .capacity-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .capacity-bar {
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .capacity-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), var(--secondary-color));
+            transition: width 0.5s ease;
+        }
+
+        .capacity-fill.warning {
+            background: linear-gradient(90deg, var(--warning-color), #f97316);
+        }
+
+        .capacity-fill.full {
+            background: linear-gradient(90deg, var(--error-color), #b91c1c);
+        }
+
+        /* رفع الملفات */
+        .file-upload-area {
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            text-align: center;
+            background: var(--gray-50);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover, .file-upload-area.dragover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-input-button {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            margin-top: 10px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* إضافة حقل الهاتف المحسن */
+        .phone-input-container {
+            position: relative;
+        }
+
+        .phone-input {
+            padding-right: 50px;
+        }
+
+        .phone-prefix {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .phone-validation {
+            margin-top: 8px;
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .phone-validation.error {
+            color: var(--error-color);
+            display: block;
+        }
+
+        .phone-validation.success {
+            color: var(--success-color);
+            display: block;
+        }
+
+        /* المودال */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius-xl);
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+            padding: 30px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gray-200);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--gray-300);
+            color: var(--gray-800);
+        }
+
+        /* المقاييس */
+        .survey-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .survey-tab {
+            flex: 1;
+            max-width: 200px;
+            padding: 20px;
+            text-align: center;
+            border-radius: var(--border-radius-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .survey-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .survey-tab.active {
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .survey-content {
+            display: none;
+        }
+
+        .survey-content.active {
+            display: block;
+        }
+
+        .scale-item {
+            background: var(--gray-50);
+            padding: 20px;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 20px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .dimension-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .scale-question {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--gray-800);
+            line-height: 1.5;
+        }
+
+        .scale-options {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .scale-option {
+            text-align: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--gray-200);
+            background: white;
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+
+        .scale-option:hover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+
+        .scale-option.selected {
+            border-color: var(--secondary-color);
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+        }
+
+        .option-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin: 0 auto 8px;
+        }
+
+        .option-label {
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            line-height: 1.3;
+        }
+
+        /* مؤشر التقدم */
+        .progress-indicator {
+            background: var(--gray-200);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+        }
+
+        /* النتائج */
+        .results-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .results-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            padding: 25px;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .result-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--gray-700);
+        }
+
+        .result-interpretation {
+            font-size: 1rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .interpretation-excellent {
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .interpretation-good {
+            background: #f0f9ff;
+            color: #1e40af;
+        }
+
+        .interpretation-average {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .interpretation-poor {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        /* الرسوم المتحركة */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes slideInRight {
+            from { 
+                opacity: 0; 
+                transform: translateX(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        @keyframes slideOutRight {
+            from { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+            to { 
+                opacity: 0; 
+                transform: translateX(30px); 
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.6s ease;
+        }
+
+        /* التصميم المتجاوب */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .survey-tabs {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .scale-options {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .scale-option {
+                min-width: auto;
+            }
+            
+            .results-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-score {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* تنبيه الأمان */
+        .security-notice {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border: 2px solid #3b82f6;
+            border-radius: var(--border-radius-xl);
+            padding: 20px;
+            margin-bottom: 30px;
+            animation: slideIn 0.6s ease;
+        }
+
+        .security-notice h3 {
+            color: #1e40af;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .security-notice p {
+            color: #1e3a8a;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        /* تحديث الإشعارات */
+        .update-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #16a34a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            z-index: 10000;
+            font-size: 14px;
+            animation: slideInRight 0.3s ease;
+        }
+
+        /* تحسينات إمكانية الوصول */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* التركيز المرئي */
+        *:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* تحسين الطباعة */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .modal {
+                position: static;
+                background: none;
+                display: block;
+            }
+            
+            .modal-content {
+                box-shadow: none;
+                max-height: none;
+                overflow: visible;
+            }
+            
+            .btn, .modal-close {
+                display: none;
+            }
+        }
+
+        /* التفاعلات المحسنة للمس */
+        @media (hover: none) {
+            .btn:hover, .option-card:hover, .survey-tab:hover {
+                transform: none;
+            }
+            
+            .btn:active, .option-card:active, .survey-tab:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* متغيرات مخصصة للسمات */
+        [data-theme="dark"] {
+            --gray-50: #1f2937;
+            --gray-100: #374151;
+            --gray-200: #4b5563;
+            --gray-800: #f9fafb;
+        }
+
+        /* ألوان تباين عالي */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-color: #1e40af;
+                --secondary-color: #15803d;
+                --error-color: #b91c1c;
+            }
+        }
+
+        /* تقليل الحركة */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* تحسين العنوان الرئيسي */
+        .main-title {
+            font-size: 2.8rem !important;
+            font-weight: 800 !important;
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 50%, #059669 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.1) !important;
+            margin-bottom: 15px !important;
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-title i {
+            color: #1e40af;
+            margin-left: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: none;
+            -webkit-text-fill-color: #1e40af;
+        }
+
+        .university-name {
+            font-size: 1.4rem !important;
+            font-weight: 700 !important;
+            color: #374151 !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1) !important;
+            margin-bottom: 20px !important;
+            position: relative;
+        }
+
+        .title-decoration {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1e40af, #7c3aed, #059669);
+            margin: 0 auto 20px;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* تنسيق الفوتر */
+        .footer {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.95) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-xl);
+            padding: 40px 30px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .credits {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .unit-info-ar {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .unit-info-en {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+            font-family: 'Noto Sans Arabic', Arial, sans-serif;
+            font-style: italic;
+        }
+
+        .team-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #f0f9ff, #dbeafe);
+            border-radius: 25px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .team-icon {
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        .team-text {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .professor {
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary-color), var(--success-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 12px 25px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 25px;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .professor::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .professor:hover::before {
+            left: 100%;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* تحسينات للموبايل */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem !important;
+            }
+            
+            .university-name {
+                font-size: 1.2rem !important;
+            }
+            
+            .footer {
+                padding: 25px 20px;
+            }
+            
+            .team-section {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- حاوي الرسائل -->
+    <div id="messages" style="position: fixed; top: 20px; right: 20px; z-index: 10001; min-width: 300px;"></div>
+
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="header">
+            <h1 class="main-title">
+    <i class="fas fa-university"></i>
+    نظام تشعيب الطلاب الذكي المتقدم
+</h1>
+<p class="university-name">كلية علوم الرياضة - جامعة الأزهر</p>
+<div class="title-decoration"></div>
+            <p>نظام إلكتروني متقدم ومحمي لتشعيب الطلاب مع تقييم شامل للنظام</p>
+
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 15px;">
+                <span class="version-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    الإصدار 1.0.0 - محمي  - ذكي
+                </span>
+                <span class="version-badge" style="background: linear-gradient(135deg, #16a34a, #22c55e);">
+                    <i class="fas fa-chart-bar"></i>
+                    60 سؤال تقييمي
+                </span>
+            </div>
+            
+            <!-- تنبيه الأمان -->
+            <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 15px; border-radius: 10px; margin-top: 20px; border: 2px solid #f59e0b;">
+                <p style="color: #92400e; text-align: center; margin: 0; font-weight: 600; line-height: 1.6;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    هذا النظام محمي بتقنيات أمان متقدمة لمنع التسجيل المتكرر. يمكن لكل طالب التسجيل مرة واحدة فقط.<br>
+                    بعد التسجيل، ستقوم بتقييم النظام من خلال 3 مقاييس علمية متقدمة (إجمالي 60 سؤال).
+                </p>
+            </div>
+            
+            <!-- تحذير نهائي -->
+            <div style="background: linear-gradient(135deg, #fee2e2, #fecaca); padding: 15px; border-radius: 10px; margin-top: 15px; border: 2px solid #dc2626;">
+                <p style="color: #991b1b; text-align: center; margin: 0; font-weight: 600; line-height: 1.6;">
+                    <i class="fas fa-times-circle"></i>
+                    بمجرد الضغط على "إرسال طلب التشعيب" ستصبح اختياراتك نهائية ولا يمكن تغييرها أو إعادة التسجيل مرة أخرى.<br>
+                    تأكد من صحة جميع اختياراتك قبل الإرسال.
+                </p>
+            </div>
+        </header>
+
+        <!-- قسم تسجيل الدخول -->
+        <section id="loginSection" class="section animate-fade-in">
+            <div class="section-title">
+                <i class="fas fa-sign-in-alt"></i>
+                تسجيل الدخول الآمن
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="nationalIdLogin" class="form-label">
+                        <i class="fas fa-id-card"></i>
+                        الرقم القومي (14 رقم)
+                    </label>
+                    <input type="text" 
+                           id="nationalIdLogin" 
+                           class="form-input" 
+                           placeholder="أدخل الرقم القومي المكون من 14 رقم"
+                           required
+                           maxlength="14"
+                           pattern="[0-9]{14}"
+                           autocomplete="off">
+                    <small style="color: #6b7280; margin-top: 5px; display: block;">
+                        <i class="fas fa-info-circle"></i>
+                        سيتم فحص الرقم القومي للتأكد من عدم التسجيل المسبق
+                    </small>
+                </div>
+
+                <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-shield-check"></i>
+                    دخول آمن مع فحص الحماية
+                </button>
+            </form>
+
+            <!-- معلومات الطالب -->
+            <div id="studentInfo" class="hidden" style="margin-top: 30px;"></div>
+        </section>
+
+        <!-- قسم التشعيب -->
+        <section id="allocationSection" class="section hidden">
+            <div class="section-title">
+                <i class="fas fa-tasks"></i>
+                نموذج التشعيب الذكي
+            </div>
+
+            <form id="allocationForm">
+                <!-- حقل رقم الهاتف الجديد -->
+                <div class="form-group">
+                    <label for="studentPhone" class="form-label">
+                        <i class="fas fa-phone"></i>
+                        رقم الهاتف (مطلوب - 11 رقم)
+                    </label>
+                    <div class="phone-input-container">
+                        <input type="tel" 
+                               id="studentPhone" 
+                               class="form-input phone-input" 
+                               placeholder="01xxxxxxxxx"
+                               required
+                               maxlength="11"
+                               autocomplete="tel">
+                        <div class="phone-prefix">+20</div>
+                    </div>
+                    <div id="phoneError" class="phone-validation error"></div>
+                    <small style="color: #6b7280; margin-top: 5px; display: block;">
+                        <i class="fas fa-info-circle"></i>
+                        يجب أن يكون الرقم 11 رقم ويبدأ بـ 01
+                    </small>
+                </div>
+
+                <!-- اختيار القسم الأكاديمي -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-university"></i>
+                        اختر القسم الأكاديمي
+                    </label>
+                    <div id="departmentsGrid" class="options-grid"></div>
+                </div>
+
+                <!-- اختيار الرياضة الجماعية -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-users"></i>
+                        اختر الرياضة الجماعية
+                    </label>
+                    <div id="teamSportsGrid" class="options-grid"></div>
+                </div>
+
+                <!-- اختيار الرياضة الفردية -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i>
+                        اختر الرياضة الفردية
+                    </label>
+                    <div id="individualSportsGrid" class="options-grid"></div>
+                </div>
+
+                <!-- رفع صورة البطاقة الشخصية -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-camera"></i>
+                        رفع صورة البطاقة الشخصية (إجباري)
+                    </label>
+                    <div id="imageUploadSection" class="file-upload-area">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #6b7280; margin-bottom: 15px;"></i>
+                        <h4 style="color: #4b5563; margin-bottom: 10px;">اسحب وأفلت الصورة هنا أو انقر للاختيار</h4>
+                        <p style="color: #6b7280; margin-bottom: 15px;">الحد الأقصى: 100 ميجابايت • الأنواع المدعومة: JPG, PNG, GIF, BMP, WebP</p>
+                        <div class="file-input-button">
+                            <i class="fas fa-folder-open"></i>
+                            اختر ملف الصورة
+                        </div>
+                        <input type="file" 
+                               id="idCardImage" 
+                               class="file-input" 
+                               accept="image/*"
+                               required>
+                    </div>
+                    <div id="imagePreview" style="margin-top: 20px;"></div>
+                </div>
+
+                <!-- زر الإرسال -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <button type="submit" id="submitBtn" class="btn btn-success" style="font-size: 1.2rem; padding: 15px 40px;">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال طلب التشعيب
+                    </button>
+                    <p style="color: #6b7280; margin-top: 10px; font-size: 0.9rem;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        بعد الإرسال لن يمكن التراجع أو التعديل
+                    </p>
+                </div>
+            </form>
+        </section>
+    </div>
+	
+</section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="credits">جميع الحقوق محفوظة © 2026</div>
+                <div class="unit-info-ar">وحدة تكنولوجيا المعلومات والتحول الرقمي بالكلية</div>
+                <div class="unit-info-en">Information Technology and Digital Transformation Unit</div>
+                <div class="team-section">
+                    <div class="team-icon">🏫</div>
+                    <div class="team-text">فريق واحد - One Team</div>
+                </div>
+                <div class="professor">Prof. Dr. Mohamed Fathy</div>
+            </div>
+        </footer>
+    </div>	
+
+    <!-- مودال المقاييس المتقدمة -->
+    <div id="surveyModal" class="modal">
+        <div class="modal-content">
+            <button id="closeSurveyModal" class="modal-close" type="button">
+                <i class="fas fa-times"></i>
+                <span class="sr-only">إغلاق</span>
+            </button>
+            <div id="surveyContainer"></div>
+        </div>
+    </div>
+
+    <!-- تحميل JavaScript -->
+    <script src="javascript-enhanced.js"></script>
+</body>
+</html>
